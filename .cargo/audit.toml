@@ -1,0 +1,6 @@
+[advisories]
+# RUSTSEC-2023-0071: `rsa` Marvin timing sidechannel. Pulled in transitively by
+# `sqlx-mysql` even though QuoteForge only uses Postgres; there is no fixed
+# release yet and the MySQL driver is never exercised. Revisit when `rsa` ships
+# a fix.
+ignore = ["RUSTSEC-2023-0071"]

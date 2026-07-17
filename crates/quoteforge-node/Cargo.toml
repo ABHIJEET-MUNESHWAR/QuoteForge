@@ -1,0 +1,51 @@
+[package]
+name = "quoteforge-node"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+
+[lints]
+workspace = true
+
+[[bin]]
+name = "quoteforge"
+path = "src/main.rs"
+
+[features]
+default = []
+llm = ["quoteforge-ai/llm"]
+postgres = ["quoteforge-infra/postgres"]
+
+[dependencies]
+quoteforge-types = { workspace = true }
+quoteforge-core = { workspace = true }
+quoteforge-ai = { workspace = true }
+quoteforge-infra = { workspace = true }
+quoteforge-resilience = { workspace = true }
+quoteforge-api = { workspace = true }
+axum = { workspace = true }
+async-graphql = { workspace = true }
+async-graphql-axum = { workspace = true }
+tower = { workspace = true }
+tower-http = { workspace = true }
+tokio = { workspace = true }
+clap = { workspace = true }
+config = { workspace = true }
+dotenvy = { workspace = true }
+anyhow = { workspace = true }
+serde = { workspace = true }
+tracing = { workspace = true }
+tracing-subscriber = { workspace = true }
+metrics = { workspace = true }
+metrics-exporter-prometheus = { workspace = true }
+
+[dev-dependencies]
+criterion = { workspace = true }
+tokio = { workspace = true, features = ["macros", "rt", "rt-multi-thread"] }
+
+[[bench]]
+name = "quote_bench"
+harness = false

@@ -1,0 +1,62 @@
+{
+  "annotations": { "list": [] },
+  "editable": true,
+  "schemaVersion": 39,
+  "title": "QuoteForge",
+  "tags": ["quoteforge", "market-making", "rust"],
+  "timezone": "browser",
+  "refresh": "10s",
+  "time": { "from": "now-1h", "to": "now" },
+  "templating": { "list": [] },
+  "panels": [
+    {
+      "id": 1,
+      "title": "Tick ingest rate",
+      "type": "timeseries",
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 0 },
+      "targets": [
+        { "expr": "sum(rate(quoteforge_ticks_total[1m]))", "legendFormat": "ticks/s" }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Quotes placed vs pulled",
+      "type": "timeseries",
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 0 },
+      "targets": [
+        { "expr": "sum(rate(quoteforge_quotes_placed_total[1m]))", "legendFormat": "placed/s" },
+        { "expr": "sum(rate(quoteforge_quotes_pulled_total[1m]))", "legendFormat": "pulled/s" }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Gateway failures",
+      "type": "timeseries",
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 8 },
+      "targets": [
+        { "expr": "sum(rate(quoteforge_gateway_failures_total[5m]))", "legendFormat": "failures/s" }
+      ]
+    },
+    {
+      "id": 4,
+      "title": "Fills",
+      "type": "timeseries",
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 8 },
+      "targets": [
+        { "expr": "sum(rate(quoteforge_fills_total[5m]))", "legendFormat": "fills/s" }
+      ]
+    },
+    {
+      "id": 5,
+      "title": "Pull ratio",
+      "type": "stat",
+      "gridPos": { "h": 6, "w": 8, "x": 0, "y": 16 },
+      "targets": [
+        {
+          "expr": "sum(rate(quoteforge_quotes_pulled_total[5m])) / clamp_min(sum(rate(quoteforge_ticks_total[5m])), 1)",
+          "legendFormat": "pull ratio"
+        }
+      ]
+    }
+  ]
+}

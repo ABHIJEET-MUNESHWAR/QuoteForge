@@ -1,0 +1,40 @@
+groups:
+  - name: quoteforge
+    rules:
+      - alert: QuoteForgeDown
+        expr: up{service="quoteforge"} == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "QuoteForge instance is down"
+          description: "No successful scrape of {{ $labels.instance }} for 1 minute."
+
+      - alert: HighQuotePullRate
+        expr: |
+          sum(rate(quoteforge_quotes_pulled_total[5m]))
+            / clamp_min(sum(rate(quoteforge_ticks_total[5m])), 1) > 0.5
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Elevated quote-pull rate"
+          description: "More than 50% of ticks resulted in pulled quotes over 5 minutes (stale feed or risk pressure)."
+
+      - alert: GatewayFailuresHigh
+        expr: sum(rate(quoteforge_gateway_failures_total[5m])) > 1
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Order gateway failures elevated"
+          description: "The order gateway is failing more than once per second over 5 minutes; the circuit breaker may open."
+
+      - alert: NoQuotesPlaced
+        expr: sum(rate(quoteforge_quotes_placed_total[10m])) == 0
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: "No quotes placed"
+          description: "No quotes have been placed in 10 minutes; the engine may be halted or starved of market data."

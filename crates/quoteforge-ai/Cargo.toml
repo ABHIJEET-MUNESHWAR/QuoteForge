@@ -1,0 +1,28 @@
+[package]
+name = "quoteforge-ai"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+
+[lints]
+workspace = true
+
+[features]
+default = []
+llm = ["dep:reqwest", "dep:serde_json"]
+
+[dependencies]
+quoteforge-types = { workspace = true }
+quoteforge-core = { workspace = true }
+quoteforge-resilience = { workspace = true }
+async-trait = { workspace = true }
+serde = { workspace = true }
+tracing = { workspace = true }
+reqwest = { workspace = true, optional = true }
+serde_json = { workspace = true, optional = true }
+
+[dev-dependencies]
+tokio = { workspace = true, features = ["macros", "rt", "rt-multi-thread"] }

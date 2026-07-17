@@ -1,0 +1,96 @@
+{
+  "info": {
+    "name": "QuoteForge",
+    "description": "GraphQL + ops API for the QuoteForge market-making engine.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080" }
+  ],
+  "item": [
+    {
+      "name": "Health - live",
+      "request": { "method": "GET", "url": "{{baseUrl}}/health/live" }
+    },
+    {
+      "name": "Health - ready",
+      "request": { "method": "GET", "url": "{{baseUrl}}/health/ready" }
+    },
+    {
+      "name": "Metrics",
+      "request": { "method": "GET", "url": "{{baseUrl}}/metrics" }
+    },
+    {
+      "name": "GraphQL - apiVersion & stats",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/graphql",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"query\":\"{ apiVersion stats { trackedInstruments breakerState halted } }\"}"
+        }
+      }
+    },
+    {
+      "name": "GraphQL - ingestTick",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/graphql",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"query\":\"mutation($input: IngestTickInput!){ ingestTick(input:$input){ pulled adviceSource extraHalfSpreadBps quote { id bidPrice askPrice } } }\",\"variables\":{\"input\":{\"venue\":\"sim\",\"symbol\":\"BTC-USD\",\"bids\":[{\"price\":29990,\"size\":5}],\"asks\":[{\"price\":30010,\"size\":5}],\"exchangeTsNanos\":1000,\"recvTsNanos\":1250}}}"
+        }
+      }
+    },
+    {
+      "name": "GraphQL - books",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/graphql",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"query\":\"{ books { venue symbol midTicks micropriceTicks spreadBps feedLatencyNanos } }\"}"
+        }
+      }
+    },
+    {
+      "name": "GraphQL - applyFill",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/graphql",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"query\":\"mutation{ applyFill(venue:\\\"sim\\\", symbol:\\\"BTC-USD\\\", side: BID, size: 10) }\"}"
+        }
+      }
+    },
+    {
+      "name": "GraphQL - setHalted",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/graphql",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"query\":\"mutation{ setHalted(halted: true) }\"}"
+        }
+      }
+    },
+    {
+      "name": "GraphQL - inventory",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/graphql",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"query\":\"{ inventory(venue:\\\"sim\\\", symbol:\\\"BTC-USD\\\") breakerState isHalted }\"}"
+        }
+      }
+    }
+  ]
+}
